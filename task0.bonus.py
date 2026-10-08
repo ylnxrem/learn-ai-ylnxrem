@@ -137,6 +137,7 @@ with open('player3.txt','w') as f:
     f.write(str(paixu(c))+'\n')
 with open('others.txt','w') as f:
     f.write(str(paixu(d))+'\n')
+#题目要求放在这几个文件里 我只是做题 所以就没建对应的文件
 
 
 #魔术方法
@@ -145,9 +146,9 @@ class MyZoo:
         self.animals=animals or {}
         print('My Zoo!')
     def __str__(self):
-        print(self.animals)
+        return(self.animals)
     def __eq__(self,other):
-        return set(self.animals.keys())==(other.animals.keys())
+        return set(self.animals.keys())==set((other.animals.keys()))
     def __len__(self):
         return sum(self.animals.values())
 
