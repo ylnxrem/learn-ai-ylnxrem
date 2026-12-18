@@ -1,4 +1,4 @@
-DIALOGUES = {
+DIALOGUES: dict[str, list[dict[str, str | list[str]]]] = {
     "Touma Kazusa": [
         {
             "text": "你是新来的吧？画画过吗？",
@@ -83,7 +83,7 @@ DIALOGUES = {
 }
 
 
-GIFT_EFFECTS = {
+GIFT_EFFECTS: dict[str, dict[str, int]] = {
     # 通用 / 默认 值
     "鲜花": {"Touma Kazusa": 10, "小白": 10, "姐姐": 15},
     "编程笔记": {"Touma Kazusa": 5, "小白": 15, "姐姐": 15},
@@ -95,6 +95,4 @@ GIFT_EFFECTS = {
 }
 
 
-zhonglei = {"1": "auto", "2": "man"}
-
-
+zhonglei: dict[str, str] = {"1": "auto", "2": "man"}
