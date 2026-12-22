@@ -43,7 +43,7 @@ def judge_answer_number(driver, n):
 csv_filename = "Selenium_zhihu_text.csv"
 fieldname = ["问题名", "问题内容", "回答信息"]
 
-with open(csv_filename, "a", encoding="utf-8-sig") as f:
+with open(csv_filename, "w", newline="", encoding="utf-8-sig") as f:
     writer = csv.DictWriter(f, fieldname)
     writer.writeheader()
 

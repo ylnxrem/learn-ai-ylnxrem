@@ -9,7 +9,7 @@ os.makedirs(save_dir, exist_ok=True)
 fieldname = ["社区", "项目名", "项目难度", "技术领域标签", "项目简述", "项目产出要求"]
 csv_filename = "summer_projects.csv"
 
-with open(csv_filename, "a", encoding="utf-8-sig") as f1:
+with open(csv_filename, "w", newline="", encoding="utf-8-sig") as f1:
     writer = csv.DictWriter(f1, fieldname)
     writer.writeheader()
 

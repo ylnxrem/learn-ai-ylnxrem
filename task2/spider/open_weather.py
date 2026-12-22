@@ -25,7 +25,7 @@ fieldnames = ["time"] + hourly_vars + daily_vars
 
 csv_filename = "weather.csv"
 
-with open(csv_filename, "a", newline="", encoding="utf-8-sig") as f:
+with open(csv_filename, "w", newline="", encoding="utf-8-sig") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)
     writer.writeheader()
 
@@ -56,4 +56,3 @@ with open(csv_filename, "a", newline="", encoding="utf-8-sig") as f:
             body[d_val] = day_data[d_val][day_number]
         writer.writerow(body)
         print(f"{time}的天气数据已保存")
-
