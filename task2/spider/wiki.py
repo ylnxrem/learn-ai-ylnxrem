@@ -7,11 +7,8 @@ os.makedirs(dirs_name,exist_ok=True)
 
 api_url = "https://wiki.biligame.com/blhx/api.php"
 
-headers = {"User-Agent": "MyCrawler/1.0 (contact: 13376869323@163.com)"}
+headers = {"User-Agent": "MyCrawler/1.0 (contact: https://github.com/ylnxrem/learn-ai-ylnxrem)"}
 
-category={
-    "Category:方案舰娘":"PR"
-}
 params={
     "action":"query",
     "list":"categorymembers",
@@ -41,4 +38,4 @@ for character in characters:
     with open(f"{dirs_name}/{title}.txt","w",encoding="utf-8") as f:
         f.write(str(cha_res))
     time.sleep(1)
-    break
+
