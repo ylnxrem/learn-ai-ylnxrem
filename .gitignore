@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.workbuddy/
+*.csv
+attachments/
+BWiki_PR/
