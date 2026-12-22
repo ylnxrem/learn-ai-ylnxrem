@@ -68,8 +68,8 @@ class Play:
         self.print_pokemon_list(available_pokemon)
         while True:
             choice = input("通过数字选择出战的宝可梦:")
-            if valid_choice(choice, len(self.player_team)):
-                chosen_pokemon = self.player_team[int(choice) - 1]
+            if valid_choice(choice, len(available_pokemon)):
+                chosen_pokemon = available_pokemon[int(choice) - 1]
                 print(f"你选择了 {chosen_pokemon.name}")
                 self.current_player_pokemon = chosen_pokemon
                 return chosen_pokemon
