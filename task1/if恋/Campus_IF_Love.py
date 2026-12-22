@@ -109,18 +109,15 @@ class Game:
             with open(re_path, "r", encoding="utf-8") as f:
                 auto_saves: dict[str, Any] = json.load(f)
         except FileNotFoundError:
-            auto_saves = {"auto": {}, "man": {}, "存档计数": 1}
-        self.save_count = auto_saves["存档计数"]
+            auto_saves = {"auto": {}, "man": {}, "存档计数": 0}
+        auto_saves["存档计数"] += 1
+        if auto_saves["存档计数"] > 5:
+            auto_saves["存档计数"] = 1
 
-        if self.save_count == 6:
-            self.save_count = 1
-
-        auto_saves["auto"][str(self.save_count)] = save_data
-        auto_saves["存档计数"] = self.save_count
+        auto_saves["auto"][str(auto_saves["存档计数"])] = save_data
 
         with open(re_path, "w", encoding="utf-8") as f:
             json.dump(auto_saves, f, ensure_ascii=False)
-        self.save_count += 1
 
     def scene_senpai(self) -> bool:
         print("\n【场景一：社团Touma Kazusa】")
@@ -224,7 +221,7 @@ class Game:
                                 DIALOGUES[self.current_target.name][
                                     self.current_target.count - 1
                                 ][cho][1]
-                            ) # count - 1 是因为talk运行后count从1开始计数的
+                            )  # count - 1 是因为talk运行后count从1开始计数的
                         except KeyError:
                             print("只能输入a或b")
 
