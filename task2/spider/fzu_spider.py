@@ -49,7 +49,7 @@ with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
 
         for li in all_lits:
             announcer = get_announcer(li.xpath("./text()"))
-            title = li.xpath("./a/text()")
+            title = li.xpath("string(./a)")
 
             relative_url = li.xpath("./a/@href")[0]
             url = urljoin(base_url, relative_url)  # 拼接通知的具体url
