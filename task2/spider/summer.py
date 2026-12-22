@@ -67,5 +67,5 @@ with open(csv_filename, "a", encoding="utf-8-sig") as f:
                         pdf = requests.get(
                             f"https://summer.ospp.ac.cn/previewPdf/{pro_detail_id}"
                         )
-                        f.write(pdf)
+                        f.write(pdf.content)
                         print(f'{body["项目名"]}的申请书保存成功')
