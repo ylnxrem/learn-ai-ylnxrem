@@ -109,8 +109,8 @@ with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
                     safe_name = re.sub(r'[\\/:*?"<>|]', "_", attachment_name)
                     save_path = os.path.join(save_dir, safe_name)
                     res = requests.get(attachment_url)
-                    with open(save_path, "wb") as f:
-                        f.write(res.content)
+                    with open(save_path, "wb") as f_attachment:
+                        f_attachment.write(res.content)
                         print(f"{attachment_name}已保存")  
                 word["附件信息"] = str(attachment_list)
             writer.writerow(word)

@@ -69,8 +69,8 @@ with open(csv_filename, "a", encoding="utf-8-sig") as f:
 
     question_links = []
     driver.get("https://www.zhihu.com/")
-    with open("cookie.json", "r", encoding="utf-8") as f:
-        cookies = json.load(f)
+    with open("cookie.json", "r", encoding="utf-8") as f_cookies:
+        cookies = json.load(f_cookies)
 
     for cookie in cookies:
         if "sameSite" in cookie:
@@ -149,6 +149,6 @@ with open(csv_filename, "a", encoding="utf-8-sig") as f:
                     "回答信息": body,
                 }
             )
-        except TimeoutException as e:
+        except TimeoutException:
             print(f"爬取第{count}个问题时失败 {full_url}")
             pass

@@ -11,8 +11,8 @@ csv_filename = "summer_projects.csv"
 
 
 file_exists = os.path.isfile(csv_filename)
-with open(csv_filename, "a", encoding="utf-8-sig") as f:
-    writer = csv.DictWriter(f, fieldname)
+with open(csv_filename, "a", encoding="utf-8-sig") as f1:
+    writer = csv.DictWriter(f1, fieldname)
 
     if not file_exists:
         writer.writeheader()
@@ -63,9 +63,9 @@ with open(csv_filename, "a", encoding="utf-8-sig") as f:
                     }
                     save_name = re.sub(r'[\\/:*?"<>|]', "_", body["项目名"]) + ".pdf"
                     save_path = os.path.join(save_dir, save_name)
-                    with open(save_path, "wb") as f:
+                    with open(save_path, "wb") as f2:
                         pdf = requests.get(
                             f"https://summer.ospp.ac.cn/previewPdf/{pro_detail_id}"
                         )
-                        f.write(pdf.content)
+                        f2.write(pdf.content)
                         print(f'{body["项目名"]}的申请书保存成功')
