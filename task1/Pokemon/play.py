@@ -195,7 +195,7 @@ class Play:
     ) -> None:
 
         actions = self.judge_order(player_skill, computer_skill)
-        if actions: #可能出现电脑和真人都无法行动的情况 此时actions为空
+        if actions:  # 可能出现电脑和真人都无法行动的情况 此时actions为空
             for attacker, skill in actions:
                 if not attacker.alive:
                     break
@@ -213,9 +213,9 @@ class Play:
     ) -> list[tuple[pokemon.Pokemon, skills.Skill]]:
         # 根据技能优先级和宝可梦速度判断先手
         actions = []
-        if player_skill is not None and self.current_player_pokemon.action is not None:
+        if player_skill is not None and self.current_player_pokemon.action:
             actions.append((self.current_player_pokemon, player_skill))
-        if computer_skill is not None:
+        if computer_skill is not None and self.current_computer_pokemon.action:
             actions.append((self.current_computer_pokemon, computer_skill))
 
         actions.sort(
