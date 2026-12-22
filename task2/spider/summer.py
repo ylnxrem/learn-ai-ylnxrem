@@ -9,13 +9,9 @@ os.makedirs(save_dir, exist_ok=True)
 fieldname = ["社区", "项目名", "项目难度", "技术领域标签", "项目简述", "项目产出要求"]
 csv_filename = "summer_projects.csv"
 
-
-file_exists = os.path.isfile(csv_filename)
 with open(csv_filename, "a", encoding="utf-8-sig") as f1:
     writer = csv.DictWriter(f1, fieldname)
-
-    if not file_exists:
-        writer.writeheader()
+    writer.writeheader()
 
     for i in range(1, 2):
         payload = {"pageNum": i, "pageSize": 8}

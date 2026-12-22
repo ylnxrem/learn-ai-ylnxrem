@@ -20,16 +20,11 @@ def get_announcer(text_list):
 csv_filename = "fzu_notices.csv"
 fieldnames = ["通知人", "标题", "发布时间", "详细链接", "正文", "附件信息"]
 
-file_exists = os.path.isfile(csv_filename)
-
-with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
+with open(csv_filename, mode="w", newline="", encoding="utf-8-sig") as f:
     writer = csv.DictWriter(f, fieldnames=fieldnames)
-
-    if not file_exists:
-        writer.writeheader()
+    writer.writeheader()
 
     for i in range(30):
-        time.sleep(1)
         if i == 0:
             base_url = "https://jwch.fzu.edu.cn/jxtz.htm"
 
@@ -117,4 +112,4 @@ with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
                 word["附件信息"] = str(attachment_list)
             writer.writerow(word)
             print(f"第{i+1}页的{title}通知已保存")  # 用来确认进度的
-            time.sleep(1)
+            time.sleep(0.5)

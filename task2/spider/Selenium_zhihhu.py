@@ -1,5 +1,4 @@
 import re
-import os
 import csv
 import json
 import time
@@ -44,13 +43,9 @@ def judge_answer_number(driver, n):
 csv_filename = "Selenium_zhihu_text.csv"
 fieldname = ["问题名", "问题内容", "回答信息"]
 
-file_exists = os.path.isfile(csv_filename)
-
 with open(csv_filename, "a", encoding="utf-8-sig") as f:
     writer = csv.DictWriter(f, fieldname)
-
-    if not file_exists:
-        writer.writeheader()
+    writer.writeheader()
 
     options = Options()
     options.add_experimental_option("excludeSwitches", ["enable-automation"])
