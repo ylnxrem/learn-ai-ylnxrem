@@ -64,10 +64,12 @@ with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
                     body_node, "style", "script", with_tail=False
                 )  # 删掉word表格等等转到网页html里面没用的盒子
 
-            main_body = body_node.xpath("string(.)")
-            main_body = re.sub(
-                r"[^\u4e00-\u9fa5a-zA-Z0-9，。！？]", "", main_body
-            )  # 只保留汉字 英文字母和逗号等常见符号
+                main_body = body_node.xpath("string(.)")
+                main_body = re.sub(
+                    r"[^\u4e00-\u9fa5a-zA-Z0-9，。！？]", "", main_body
+                )  # 只保留汉字 英文字母和逗号等常见符号
+            else:
+                main_body = "" 
 
             word = {
                 "通知人": announcer,
@@ -111,7 +113,7 @@ with open(csv_filename, mode="a", newline="", encoding="utf-8-sig") as f:
                     res = requests.get(attachment_url)
                     with open(save_path, "wb") as f_attachment:
                         f_attachment.write(res.content)
-                        print(f"{attachment_name}已保存")  
+                        print(f"{attachment_name}已保存")
                 word["附件信息"] = str(attachment_list)
             writer.writerow(word)
             print(f"第{i+1}页的{title}通知已保存")  # 用来确认进度的
