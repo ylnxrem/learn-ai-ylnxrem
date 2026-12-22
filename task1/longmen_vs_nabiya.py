@@ -139,10 +139,10 @@ def main_battle_loop(
                     nabiya_hp, SPECIAL_ATTACK_DAMAGE, nabiya_defense_bonus
                 )
                 print(
-                    f"娜比娅发动了特殊攻击,造成{calculate_final_damage(SPECIAL_ATTACK_DAMAGE,nabiya_defense_bonus)}点伤害"
+                    f"长门发动了特殊攻击,造成{calculate_final_damage(SPECIAL_ATTACK_DAMAGE,nabiya_defense_bonus)}点伤害"
                 )
             else:
-                print(f"娜比娅的特殊攻击没有奏效")
+                print(f"长门的特殊攻击没有奏效")
             nabiya_defense_bonus = 0
         if is_battle_over(nagato_hp, nabiya_hp):
             break
@@ -167,3 +167,4 @@ def main_battle_loop(
     else:
         print("平局")
     return result
+
